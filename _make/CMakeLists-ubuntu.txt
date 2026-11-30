@@ -34,6 +34,7 @@ option(USE_BASLER "link to Basler's pylon library" OFF)
 option(USE_LIBFRANKA "link to libfranka" OFF)
 option(USE_ALLEGRO "link to BHand lib for Allegro hand" OFF)
 option(USE_TROSSEN "link trossen_arm library" OFF)
+option(USE_UNITREE_Z1 "link unitree z1 library" OFF)
 option(USE_PCL "link to pcl library" OFF)
 option(USE_H5 "link to h5 library" ON)
 option(USE_FREETYPE "link to freetype2 library" ON)
@@ -99,6 +100,7 @@ file(GLOB SRC_Basler botop/src/Basler/*.cpp)
 file(GLOB SRC_Robotiq botop/src/Robotiq/*.cpp)
 file(GLOB SRC_Allegro botop/src/Allegro/*.cpp)
 file(GLOB SRC_Trossen botop/src/Trossen/*.cpp)
+file(GLOB SRC_Z1 botop/src/Z1/*.cpp)
 file(GLOB SRC_Audio botop/src/Audio/*.cpp)
 
 add_library(rai SHARED
@@ -131,6 +133,7 @@ add_library(rai SHARED
   ${SRC_Robotiq}
   ${SRC_Allegro}
   ${SRC_Trossen}
+  ${SRC_Z1}
   ${SRC_Audio}
   )
 
@@ -212,6 +215,11 @@ endif()
 if(USE_TROSSEN)
   add_definitions(-DRAI_TROSSEN)
   target_link_libraries(rai PRIVATE trossen_arm)
+endif()
+
+if(USE_UNITREE_Z1)
+  add_definitions(-DRAI_UNITREE_Z1)
+  target_link_libraries(rai PRIVATE Z1_SDK_x86_64)
 endif()
 
 # default/required dependencies
